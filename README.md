@@ -2,7 +2,7 @@
 
 Robot cuadrúpedo de 12 grados de libertad, impreso en 3D y movido por servos DS3235 (35 kg·cm, 270°), que aprende a
 caminar con **MOSAC** (*Multi-Objective Soft Actor-Critic*), un algoritmo de aprendizaje por refuerzo profundo.
-Proyecto Final R6051 (2024) de la UTN – Facultad Regional Buenos Aires; el diseño, los ensayos y los resultados están en el
+Proyecto Final R6051 (2024) de la UTN, Facultad Regional Buenos Aires; el diseño, los ensayos y los resultados están en el
 [informe final](docs/Informe_Proyecto_Final.pdf). Después del informe se agregaron caminatas programadas en Webots
 (adelante, atrás y giro en el lugar), una página de teleoperación y firmwares de prueba seguros para el robot real.
 
@@ -36,27 +36,24 @@ Cada carpeta con un `README.md` propio tiene allí el detalle de uso: `firmware/
 
 ## Cómo se conectan las partes
 
-```
-Robot real
-  Raspberry Pi 4 ─ rl/quadruped_control_rpi: arma el estado y ejecuta la política MOSAC (PyTorch)
-     │ SPI: acciones ⇄ 12 ángulos medidos              ▲ I2C: pitch, roll y sus velocidades
-     ▼                                                  │
-  NUCLEO-F412ZG ─ firmware/quadruped_control_mcu       XIAO nRF52840 Sense ─ firmware/imu
-     │ PWM (TIM2/3/4)       ▲ ADC: potenciómetro interno de cada servo, filtrado y calibrado
-     ▼                      │
-  12 servos DS3235: por pata, body (hombro), fémur y tibia
+**Robot real**
+- La Raspberry Pi 4 ejecuta la política MOSAC (`rl/quadruped_control_rpi`).
+- Por SPI le envía a la NUCLEO los ángulos objetivo y recibe los ángulos medidos.
+- La NUCLEO (`firmware/quadruped_control_mcu`) mueve los 12 servos por PWM y lee sus potenciómetros por ADC.
+- La XIAO (`firmware/imu`) le envía a la Raspberry Pi el pitch, el roll y sus velocidades por I2C.
 
-Entrenamiento
-  rl/soft_actor_critic_pytorch/main_sac.py ⇄ TCP 127.0.0.1:57175 ⇄ Webots, controlador mosac_controller
-                                                                  (antes CoppeliaSim, scripts/MainScript.lua)
-Caminatas programadas (sin IA)
-  programmed_gait → programmed_gait_v2 → programmed_yaw   (controladores de Webots)
-                                              ├── portada a C ─▶ firmware/gait_runner
-                                              └── --teleop ⇄ UDP/TCP ⇄ teleoperation/server.py ⇄ WebRTC ⇄ navegador
-```
+**Entrenamiento**
+- `rl/soft_actor_critic_pytorch/main_sac.py` entrena el agente.
+- El simulador se conecta por TCP al puerto 57175: hoy Webots (`mosac_controller`), antes CoppeliaSim.
 
-Las articulaciones se nombran igual en todo el repositorio: `B`ody / `F`émur / `T`ibia seguido de la pata `FR`, `FL`,
-`BR` o `BL` (por ejemplo `TBL` es la tibia trasera izquierda).
+**Caminatas programadas (sin IA)**
+- Se desarrollaron en Webots: `programmed_gait`, luego `programmed_gait_v2`, luego `programmed_yaw`.
+- `firmware/gait_runner` es la caminata de `programmed_yaw` portada a C para la NUCLEO.
+- `teleoperation/` maneja `programmed_yaw` desde el navegador.
+
+**Nombres de las articulaciones**
+- `B` (body, hombro), `F` (fémur) o `T` (tibia), seguido de la pata: `FR`, `FL`, `BR` o `BL`.
+- Ejemplo: `TBL` es la tibia trasera izquierda.
 
 ## Qué hay en cada directorio
 
