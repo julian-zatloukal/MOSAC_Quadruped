@@ -1,4 +1,4 @@
-/* The walk of Programmed_Yaw (Webots/controllers/Programmed_Yaw) in C: the gait
+/* The walk of Programmed_Yaw (simulation/Webots/controllers/Programmed_Yaw) in C: the gait
  * generator of Programmed_Gait_V2/gait_core.py (GaitGenerator, servo_angles) and
  * the stride ramp and stop of motion_core.py (WalkController), walking forward.
  *

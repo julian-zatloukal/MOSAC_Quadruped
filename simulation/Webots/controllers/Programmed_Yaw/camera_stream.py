@@ -1,7 +1,7 @@
 """The robot's camera for the Teleoperation page: H.264 at 30 fps, encoded by ffmpeg and served over TCP. Pure python (no Webots).
 
 CameraStream listens on protocol.VIDEO_PORT. While the web server is connected it runs ffmpeg (libx264, low latency settings),
-feeds it the frames given to push() and sends each encoded frame as a video message (../../../Teleoperation/protocol.py). With
+feeds it the frames given to push() and sends each encoded frame as a video message (../../../../Teleoperation/protocol.py). With
 nobody connected there is no encoder and wanted is False, so the controller does not even render the camera. CameraCapture does
 that part for a Webots camera: it renders it at 30 fps on the 10 ms control step and pushes the images.
 
@@ -22,7 +22,7 @@ import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "Teleoperation"))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "Teleoperation"))
 
 import protocol  # noqa: E402
 

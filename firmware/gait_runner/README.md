@@ -1,7 +1,7 @@
 # gait_runner: the latest Webots walk on the real robot
 
 Firmware for the NUCLEO-F412ZG that runs the newest programmed gait: the forward walk of
-`Webots/controllers/Programmed_Yaw`. That walk uses `walk_params.json`, laid over V2's `gait_params.json`,
+`simulation/Webots/controllers/Programmed_Yaw`. That walk uses `walk_params.json`, laid over V2's `gait_params.json`,
 with the stride ramp and stop of `motion_core.WalkController`. Every step goes through checks: the leg
 starts where it is, every target is checked, and the servos are watched while they move.
 
@@ -18,7 +18,7 @@ Nothing here has run on the robot yet. See [What has been verified](#what-has-be
 ## Build (Docker)
 
 ```sh
-cd docs/gait_runner
+cd firmware/gait_runner
 ./build.sh                       # firmware -> build/gait_runner.bin / .hex / .elf   (RUN_MONITOR: no pulses)
 ./build.sh RUN_MODE=RUN_STAND    # any scalar setting of Src/config.h: RUN_MODE SPEED_SCALE STRIDE WALK_CYCLES POWERUP_WIGGLE
 ./build.sh test                  # C walk vs the Python walk, and gait_params.h vs the JSON files
@@ -29,8 +29,8 @@ cd docs/gait_runner
 
 The first run builds the image `mosac-gait-runner-build:1`, which takes about 2 minutes. The image is Debian bookworm with
 `gcc-arm-none-eabi` 12.2, plus gcc and python3-numpy for the tests. The whole repository is mounted, because:
-- the HAL and the pot tables (`calibration_ADC.h`) come from `quadruped_control_mcu/`;
-- the walk parameters come from `Webots/controllers/`.
+- the HAL and the pot tables (`calibration_ADC.h`) come from `firmware/quadruped_control_mcu/`;
+- the walk parameters come from `simulation/Webots/controllers/`.
 
 **Flashing** is done on the host, not in Docker. Either:
 - copy `build/gait_runner.bin` to the NUCLEO's USB drive (`NODE_F412ZG`), or
@@ -38,7 +38,7 @@ The first run builds the image `mosac-gait-runner-build:1`, which takes about 2 
 
 Switch the servo power off while flashing: the old program stops sending pulses, so the legs go limp. Flashing
 replaces whatever is on the board. The original Mbed firmware is backed up in `firmware_backup/` on the Windows
-machine, and `make restore` in `servo_test_leg/` puts it back.
+machine (not in git); `make restore` in `servo_test_leg/` puts it back from `firmware/firmware_backup/`.
 
 **On the Windows machine** (board on drive E:, ST-LINK console on COM5), copy over only the built files from
 `build/`; `build/` is not in git:

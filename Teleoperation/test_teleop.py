@@ -16,7 +16,7 @@ import time
 from aiortc import RTCConfiguration, RTCPeerConnection, RTCSessionDescription
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-YAW = os.path.join(HERE, "..", "Webots", "controllers", "Programmed_Yaw")
+YAW = os.path.join(HERE, "..", "simulation", "Webots", "controllers", "Programmed_Yaw")
 sys.path.insert(0, HERE)
 sys.path.insert(0, YAW)
 

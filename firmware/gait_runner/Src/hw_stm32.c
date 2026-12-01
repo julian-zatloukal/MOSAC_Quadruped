@@ -1,5 +1,5 @@
 /* NUCLEO-F412ZG implementation of hw.h. The peripheral setup is the one that was
- * run on the robot with servo_test_leg (docs/servo_test_leg), as in leg_lab. */
+ * run on the robot with servo_test_leg (firmware/servo_test_leg), as in leg_lab. */
 #include "hw.h"
 #include "robot.h"
 #include "stm32f4xx_hal.h"

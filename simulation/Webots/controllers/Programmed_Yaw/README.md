@@ -9,15 +9,15 @@ turner.stop()          # halt
 ```
 
 `Programmed_Yaw.py` plays a scripted session with them (hold a turn, stop, go to +90 deg, go to -45 deg, progress printed to
-the Webots console). With `--teleop` the commands come from the web page in [Teleoperation](../../../Teleoperation) instead
+the Webots console). With `--teleop` the commands come from the web page in [Teleoperation](../../../../Teleoperation) instead
 (`remote.py`: it listens on UDP, stops the robot when the commands stop, reports the heading back), and the robot can also
 walk forward and backwards ([Walking](#walking) below). The webcam on the robot in that world is streamed to the page while the
 page shows it (`camera_stream.py`: 30 fps, H.264 through ffmpeg, TCP; see the Teleoperation README). Any other input would replace `Session` or `RemoteControl` the same way: read a
 keyboard or joystick and call the commands every control step.
 
 ```
-open Webots/worlds/MOSAC_REAL_V4_yaw.wbt           run the session
-open Webots/worlds/MOSAC_REAL_V4_teleop.wbt        wait for the web page (python3 Teleoperation/server.py)
+open simulation/Webots/worlds/MOSAC_REAL_V4_yaw.wbt           run the session
+open simulation/Webots/worlds/MOSAC_REAL_V4_teleop.wbt        wait for the web page (python3 Teleoperation/server.py)
 python test_turn.py, python test_motion.py          offline tests, no Webots
 python check_turn.py                                what the turn speed settings give, no Webots
 ```

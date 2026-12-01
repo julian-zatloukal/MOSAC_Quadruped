@@ -14,9 +14,9 @@ TARGET    := gait_runner
 BUILD_DIR := build
 
 # HAL + CMSIS and the pot tables are shared with the main firmware project.
-DRIVERS   ?= ../../quadruped_control_mcu/Drivers
+DRIVERS   ?= ../quadruped_control_mcu/Drivers
 HAL_DIR   := $(DRIVERS)/STM32F4xx_HAL_Driver
-CALIB_DIR ?= ../../quadruped_control_mcu/Core/Inc
+CALIB_DIR ?= ../quadruped_control_mcu/Core/Inc
 
 HAL_MODULES := hal hal_cortex hal_rcc hal_rcc_ex hal_gpio hal_pwr hal_pwr_ex \
                hal_flash hal_flash_ex hal_dma hal_dma_ex hal_tim hal_tim_ex hal_uart \

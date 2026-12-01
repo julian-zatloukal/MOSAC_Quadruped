@@ -373,7 +373,7 @@ def main():
     print(f"Teleoperation page: {url}\n{on_network}"
           f"Commands go to the robot at {args.robot_host}:{protocol.COMMAND_PORT}, status comes back on UDP {link.status_port}, "
           f"the camera from TCP {protocol.VIDEO_PORT}.\n"
-          f"Open Webots/worlds/MOSAC_REAL_V4_teleop.wbt for the robot. Ctrl+C stops the server (and the robot).", flush=True)
+          f"Open simulation/Webots/worlds/MOSAC_REAL_V4_teleop.wbt for the robot. Ctrl+C stops the server (and the robot).", flush=True)
     if not os.path.isfile(PAGE):
         print(f"The page is not built yet: cd {os.path.join(HERE, 'web_app_teleoperation')} && pnpm install && pnpm build",
               file=sys.stderr, flush=True)

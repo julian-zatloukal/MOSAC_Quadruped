@@ -1,6 +1,6 @@
 # leg_lab
 
-Single-leg test firmware for the NUCLEO-F412ZG of the MOSAC quadruped. It replaces `docs/servo_test_leg` and keeps that firmware's hardware setup, which was run on the robot. The motion logic is rewritten around what those tests showed. You choose one leg and one program in `Src/config.h`. Only that leg's PWM pins are ever connected.
+Single-leg test firmware for the NUCLEO-F412ZG of the MOSAC quadruped. It replaces `../servo_test_leg` and keeps that firmware's hardware setup, which was run on the robot. The motion logic is rewritten around what those tests showed. You choose one leg and one program in `Src/config.h`. Only that leg's PWM pins are ever connected.
 
 | Program | What it does | Moves the leg? |
 |---|---|---|
@@ -43,7 +43,7 @@ make PROGRAM=PROGRAM_CHECK TEST_LEG=LEG_BR       # override without editing (reb
 make flash                                       # the board then idles: nothing moves until USER or 's'
 ```
 
-HAL, CMSIS and `calibration_ADC.h` come from `../../quadruped_control_mcu`. The serial port is the ST-LINK virtual COM port at 115200 8N1.
+HAL, CMSIS and `calibration_ADC.h` come from `../quadruped_control_mcu`. The serial port is the ST-LINK virtual COM port at 115200 8N1.
 
 **Keys while idle:**
 - `s` / USER: start

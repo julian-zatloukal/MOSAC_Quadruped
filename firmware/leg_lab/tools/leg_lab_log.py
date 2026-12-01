@@ -24,7 +24,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GAIT_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "Webots", "controllers", "Programmed_Gait_V2"))
+GAIT_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "simulation", "Webots", "controllers", "Programmed_Gait_V2"))
 REF_Q = {"body": 0.0, "femur": -42.65021, "tibia": -18.34979}
 LEG_INDEX = {"BL": 0, "FL": 1, "BR": 2, "FR": 3}   # gait_core leg order
 

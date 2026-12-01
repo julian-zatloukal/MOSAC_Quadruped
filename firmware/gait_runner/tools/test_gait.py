@@ -17,8 +17,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
-sys.path.insert(0, os.path.join(REPO, "Webots", "controllers", "Programmed_Yaw"))
-sys.path.insert(0, os.path.join(REPO, "Webots", "controllers", "Programmed_Gait_V2"))
+sys.path.insert(0, os.path.join(REPO, "simulation", "Webots", "controllers", "Programmed_Yaw"))
+sys.path.insert(0, os.path.join(REPO, "simulation", "Webots", "controllers", "Programmed_Gait_V2"))
 
 from gait_core import GaitGenerator  # noqa: E402
 from motion_core import WalkController, load_walk_params  # noqa: E402

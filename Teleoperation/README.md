@@ -9,7 +9,7 @@ over WebRTC. The camera needs ffmpeg on the robot's side (`brew install ffmpeg`)
 Once:   cd Teleoperation/web_app_teleoperation && pnpm install && pnpm build         the page, into dist/index.html
         cd Teleoperation && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt     aiortc, for the WebRTC
 
-1. Open Webots/worlds/MOSAC_REAL_V4_teleop.wbt in Webots (the robot stands up and waits). ./open_webots.sh does it in a new window.
+1. Open simulation/Webots/worlds/MOSAC_REAL_V4_teleop.wbt in Webots (the robot stands up and waits). ./open_webots.sh does it in a new window.
 2. .venv/bin/python server.py        opens http://127.0.0.1:8000 in the browser
 ```
 
@@ -53,7 +53,7 @@ link, read once a second from the browser's WebRTC statistics (only while the de
 A cheap USB webcam on a stand at the front of the body's top plate (`camera` in `MOSAC_REAL_V4_teleop.wbt`): 1280x720, 63 deg
 horizontal field of view, 22 cm above the ground and tilted 10 deg down, so the ground shows from about 0.4 m in front of
 it. It has no mass and no collision
-shape, so the tuned gaits are not affected. The robot side (`Webots/controllers/Programmed_Yaw/camera_stream.py`) renders it
+shape, so the tuned gaits are not affected. The robot side (`simulation/Webots/controllers/Programmed_Yaw/camera_stream.py`) renders it
 at 30 fps and encodes H.264 with ffmpeg (libx264 `veryfast`, `zerolatency`, Constrained Baseline, a key frame every second).
 Measured on the M4 with the view moving like the walking robot's (High profile): 7 ms to encode a frame, 2.7 Mbit/s, 60% of
 one core, and the camera costs Webots about 2.5 ms per frame. Nothing is rendered or encoded while no page shows the video, and
@@ -93,7 +93,7 @@ The command is `{"cmd": "drive", "forward": -1..1, "turn": -1..1}` (negative for
 (`protocol.py`, shared by both sides, also describes the video messages and what the data channel carries). The channel is
 ordered but drops a command that could not be delivered in 200 ms instead of retransmitting it for as long as it takes: the
 next one is already on its way, and a stale one would hold it up. On the Webots side `Programmed_Yaw.py --teleop`
-hands the commands to a `MotionController` (`Webots/controllers/Programmed_Yaw/remote.py` and `motion_core.py`), so stopping,
+hands the commands to a `MotionController` (`simulation/Webots/controllers/Programmed_Yaw/remote.py` and `motion_core.py`), so stopping,
 reversing, the speed ramps and walking behave as described in that README. The server only passes the video on: it connects to
 the camera while some page shows it, and a page that falls behind skips to the next key frame instead of building up delay.
 No STUN or TURN servers are used, so nothing leaves the computer or its network.

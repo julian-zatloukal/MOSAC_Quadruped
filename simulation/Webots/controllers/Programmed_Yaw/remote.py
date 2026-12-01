@@ -1,4 +1,4 @@
-"""Commands from the Teleoperation web server (../../../Teleoperation) for a MotionController. Pure python (no Webots).
+"""Commands from the Teleoperation web server (../../../../Teleoperation) for a MotionController. Pure python (no Webots).
 
 RemoteControl listens on a UDP port for the messages of Teleoperation/protocol.py and passes them to the MotionController, and
 reports the heading and position back to the server. It is the other choice besides Session in Programmed_Yaw.py (run with
@@ -15,7 +15,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "Teleoperation"))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "Teleoperation"))
 
 import protocol  # noqa: E402
 

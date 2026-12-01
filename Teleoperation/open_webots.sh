@@ -1,13 +1,13 @@
 #!/bin/sh
 # Opens the teleoperation world in a new Webots window and returns at once; the robot stands up and waits for the page
 # (python3 server.py).
-# Usage: ./open_webots.sh [world]          (default: ../Webots/worlds/MOSAC_REAL_V4_teleop.wbt)
+# Usage: ./open_webots.sh [world]          (default: ../simulation/Webots/worlds/MOSAC_REAL_V4_teleop.wbt)
 # Webots is looked for in WEBOTS_HOME, /Applications and /Volumes/Portable/lb/Software/Webots, e.g.
 #   WEBOTS_HOME=/Applications/Webots.app ./open_webots.sh
-# On Linux, point WEBOTS to the executable if it isn't on the PATH (as for ../Webots/train_fast.sh).
+# On Linux, point WEBOTS to the executable if it isn't on the PATH (as for ../simulation/Webots/train_fast.sh).
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-WORLD="${1:-$HERE/../Webots/worlds/MOSAC_REAL_V4_teleop.wbt}"
+WORLD="${1:-$HERE/../simulation/Webots/worlds/MOSAC_REAL_V4_teleop.wbt}"
 [ -f "$WORLD" ] || { echo "No such world: $WORLD" >&2; exit 1; }
 WORLD="$(cd "$(dirname "$WORLD")" && pwd)/$(basename "$WORLD")"  # absolute: Webots does not start in this folder
 

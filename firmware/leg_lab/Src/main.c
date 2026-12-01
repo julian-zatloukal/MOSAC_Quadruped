@@ -1,6 +1,6 @@
 /*
  * leg_lab: single-leg test firmware for the MOSAC quadruped (NUCLEO-F412ZG).
- * Successor of servo_test_leg (docs/servo_test_leg). Choose the program and the
+ * Successor of servo_test_leg (firmware/servo_test_leg). Choose the program and the
  * leg in config.h. See README.md.
  *
  * Idle (after reset, and after every program): no pulses at all. The pots of the
