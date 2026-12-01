@@ -1,12 +1,12 @@
 #!/bin/sh
 # Builds gait_runner in Docker. Arguments go to make:
 #   ./build.sh                          firmware -> build/gait_runner.bin (.elf, .hex)
-#   ./build.sh RUN_MODE=RUN_STAND       with a setting of Src/config.h overridden
+#   ./build.sh RUN_MODE=RUN_STAND       with a setting of src/config.h overridden
 #   ./build.sh test                     C walk against the Python walk
 #   ./build.sh report                   the board's dry run of the walk
 #   ./build.sh clean
 # The whole repository is mounted, because the HAL and the pot tables live in
-# firmware/quadruped_control_mcu/ and the walk parameters in simulation/Webots/controllers/.
+# firmware/quadruped_control_mcu/ and the walk parameters in simulation/webots/controllers/.
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)

@@ -4,7 +4,7 @@ A small test firmware for the NUCLEO-F412ZG. It moves the selected legs **slowly
 
 ## Programs
 
-Set `PROGRAM` at the top of `Src/main.c`:
+Set `PROGRAM` at the top of `src/main.c`:
 
 - **`PROGRAM_CHECK`** (the default) is a troubleshooting program for any leg, including ones whose neutral angles or calibration aren't verified. It never goes to neutral. It tests one servo at a time:
   1. With pulses off, it checks that the pot reading is in range and steady.
@@ -39,7 +39,7 @@ All 12 servo signal lines are driven low from the first instructions after reset
 | FBL | PASS: offset −2.6°, gain 1.0, tracking 1.7° |
 | TBL | PASS: offset −0.8°, gain 1.0, tracking 1.3° |
 
-The back-right joints sit far from their `Programmed_Gait` neutrals: FBR is at about 165–173° against a neutral of 85°, and TBR at about 175° against 80°. Don't run `PROGRAM_SEQUENCE` on this leg until its neutral angles are measured on the real robot.
+The back-right joints sit far from their `programmed_gait` neutrals: FBR is at about 165–173° against a neutral of 85°, and TBR at about 175° against 80°. Don't run `PROGRAM_SEQUENCE` on this leg until its neutral angles are measured on the real robot.
 
 ## Motion safety
 
@@ -60,7 +60,7 @@ The back-right joints sit far from their `Programmed_Gait` neutrals: FBR is at a
 
 **When all legs move, lift the robot off the ground.**
 
-**Front left leg:** its femur neutral (87°, from `Programmed_Gait`) seems to be outside the leg's mechanical range. In an earlier version, which jumped, the femur slammed into its top stop at 107.5°. With this version it would ease slowly towards the stop and the fault cut-out would switch it off. Check the FL neutral angles before you test that leg.
+**Front left leg:** its femur neutral (87°, from `programmed_gait`) seems to be outside the leg's mechanical range. In an earlier version, which jumped, the femur slammed into its top stop at 107.5°. With this version it would ease slowly towards the stop and the fault cut-out would switch it off. Check the FL neutral angles before you test that leg.
 
 ## The sequence
 
@@ -112,7 +112,7 @@ HAL, CMSIS and `calibration_ADC.h` are taken from `../quadruped_control_mcu`. To
 
 ## Changing it
 
-All the settings are at the top of `Src/main.c`:
+All the settings are at the top of `src/main.c`:
 
 - `TEST_LEGS`: which legs to drive, as a bit mask, for example `LEG_BIT(LEG_FR)`, `ALL_LEGS`, or `LEG_BIT(LEG_FR) | LEG_BIT(LEG_BL)`.
 - `TEST_MODE`: `MODE_TOGETHER` or `MODE_ONE_BY_ONE`. In one-by-one mode, FR, FL, BR and BL run the sequence in turn while the others hold neutral.
@@ -120,7 +120,7 @@ All the settings are at the top of `Src/main.c`:
 - `SEQUENCE[]`: the movement. Each line is the pose in degrees from neutral (body, femur, tibia), followed by the hold time in ms. Move times are worked out from the speed limit.
 - `FAULT_ERR_DEG`, `FAULT_TAU_MS`, `MAX_OFFSET_DEG`, `SETTLE_MS`, `SEQUENCE_REPEATS`, `JOINT_LIMIT_DEG`.
 
-Neutral angles are the open-loop ("WITHOUT PID") mid points from `Programmed_Gait`, because this firmware commands PWM directly. They are unverified for every leg except front right. PWM timing is the same as in `quadruped_control_mcu`: 1 µs per tick, a 3.1 ms frame, and a pulse of 500 µs + 7.14 µs per degree. Each servo's `dir` sign follows the `joint_range` table in `quadruped_control_mcu`.
+Neutral angles are the open-loop ("WITHOUT PID") mid points from `programmed_gait`, because this firmware commands PWM directly. They are unverified for every leg except front right. PWM timing is the same as in `quadruped_control_mcu`: 1 µs per tick, a 3.1 ms frame, and a pulse of 500 µs + 7.14 µs per degree. Each servo's `dir` sign follows the `joint_range` table in `quadruped_control_mcu`.
 
 | Leg | Joint | Servo | PWM | Feedback | Neutral | dir |
 |---|---|---|---|---|---|---|

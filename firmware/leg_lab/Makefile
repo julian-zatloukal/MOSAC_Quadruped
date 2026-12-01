@@ -1,11 +1,11 @@
 # leg_lab: single-leg test firmware (NUCLEO-F412ZG)
 #
-#   make                                  build with the settings in Src/config.h
+#   make                                  build with the settings in src/config.h
 #   make PROGRAM=PROGRAM_LIMITS TEST_LEG=LEG_BR    override program / leg (rebuilds)
 #   make flash                            program the board over ST-LINK (OpenOCD); it then idles
 #   make clean
 #
-# Any setting of Src/config.h can be overridden the same way, e.g. POTCAL_HORN_REMOVED=1.
+# Any setting of src/config.h can be overridden the same way, e.g. POTCAL_HORN_REMOVED=1.
 
 TARGET    := leg_lab
 BUILD_DIR := build
@@ -19,9 +19,9 @@ HAL_MODULES := hal hal_cortex hal_rcc hal_rcc_ex hal_gpio hal_pwr hal_pwr_ex \
                hal_flash hal_flash_ex hal_dma hal_dma_ex hal_tim hal_tim_ex hal_uart \
                hal_adc hal_adc_ex
 
-APP_SOURCES := Src/main.c Src/robot.c Src/console.c Src/feedback.c Src/motion.c Src/guard.c \
-               Src/prog_check.c Src/prog_potcal.c Src/prog_limits.c Src/hw_stm32.c
-C_SOURCES   := $(APP_SOURCES) Src/system_stm32f4xx.c \
+APP_SOURCES := src/main.c src/robot.c src/console.c src/feedback.c src/motion.c src/guard.c \
+               src/prog_check.c src/prog_potcal.c src/prog_limits.c src/hw_stm32.c
+C_SOURCES   := $(APP_SOURCES) src/system_stm32f4xx.c \
                $(patsubst %,$(HAL_DIR)/Src/stm32f4xx_%.c,$(HAL_MODULES))
 ASM_SOURCES := startup_stm32f412zx.s
 LDSCRIPT    := STM32F412XX_FLASH.ld
@@ -33,14 +33,14 @@ SIZE    := $(PREFIX)size
 OPENOCD ?= openocd
 OPENOCD_CFG := -f interface/stlink.cfg -f target/stm32f4x.cfg
 
-# Settings passed on the command line become -D overrides of Src/config.h.
+# Settings passed on the command line become -D overrides of src/config.h.
 OVERRIDES := PROGRAM TEST_LEG CHECK_JOINTS POTCAL_JOINT POTCAL_HORN_REMOVED POTCAL_MOUNT_DEG \
              LIMITS_JOINTS LIMITS_REFINE LIMITS_MAP_FT LIMITS_MAP_FB MAP_FEMUR_STEP_DEG
 CFG_DEFS  := $(foreach v,$(OVERRIDES),$(if $($(v)),-D$(v)=$($(v))))
 
 MCU     := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
 DEFS    := -DUSE_HAL_DRIVER -DSTM32F412Zx $(CFG_DEFS)
-INCS    := -IInc -ISrc -I$(HAL_DIR)/Inc -I$(DRIVERS)/CMSIS/Device/ST/STM32F4xx/Include -I$(DRIVERS)/CMSIS/Include \
+INCS    := -Iinc -Isrc -I$(HAL_DIR)/Inc -I$(DRIVERS)/CMSIS/Device/ST/STM32F4xx/Include -I$(DRIVERS)/CMSIS/Include \
            -I$(CALIB_DIR)
 CFLAGS  := $(MCU) $(DEFS) $(INCS) -std=gnu11 -O2 -g -Wall -Wextra -Wno-unused-parameter -fdata-sections \
            -ffunction-sections -fsingle-precision-constant -MMD -MP

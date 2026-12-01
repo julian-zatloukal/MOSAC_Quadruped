@@ -18,7 +18,7 @@ HAL_MODULES := hal hal_cortex hal_rcc hal_rcc_ex hal_gpio hal_pwr hal_pwr_ex \
                hal_flash hal_flash_ex hal_dma hal_dma_ex hal_tim hal_tim_ex hal_uart \
                hal_adc hal_adc_ex
 
-C_SOURCES   := Src/main.c Src/system_stm32f4xx.c \
+C_SOURCES   := src/main.c src/system_stm32f4xx.c \
                $(patsubst %,$(HAL_DIR)/Src/stm32f4xx_%.c,$(HAL_MODULES))
 ASM_SOURCES := startup_stm32f412zx.s
 LDSCRIPT    := STM32F412XX_FLASH.ld
@@ -33,7 +33,7 @@ ORIGINAL_FW := ../firmware_backup/firmware_used_42496B.bin
 
 MCU     := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
 DEFS    := -DUSE_HAL_DRIVER -DSTM32F412Zx
-INCS    := -IInc -I$(HAL_DIR)/Inc -I$(DRIVERS)/CMSIS/Device/ST/STM32F4xx/Include -I$(DRIVERS)/CMSIS/Include \
+INCS    := -Iinc -I$(HAL_DIR)/Inc -I$(DRIVERS)/CMSIS/Device/ST/STM32F4xx/Include -I$(DRIVERS)/CMSIS/Include \
            -I$(CALIB_DIR)
 CFLAGS  := $(MCU) $(DEFS) $(INCS) -std=gnu11 -O2 -g -Wall -fdata-sections -ffunction-sections -MMD -MP
 ASFLAGS := $(MCU) -x assembler-with-cpp -g

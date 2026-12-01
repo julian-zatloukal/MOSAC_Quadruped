@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Checks the C walk (Src/gait.c) against the Python code it was ported from.
+"""Checks the C walk (src/gait.c) against the Python code it was ported from.
 
-The reference is the Webots code itself: GaitGenerator (Programmed_Gait_V2/gait_core.py) driven by WalkController
-(Programmed_Yaw/motion_core.py) with the walk parameters, stepped as in Programmed_Yaw.py, with the heading held at 0
+The reference is the Webots code itself: GaitGenerator (programmed_gait_v2/gait_core.py) driven by WalkController
+(programmed_yaw/motion_core.py) with the walk parameters, stepped as in programmed_yaw.py, with the heading held at 0
 (so no turn is ever commanded, as on the board). Each scenario is a script of commands (dt, drive, stop, step); the
 same script is fed to tools/gait_host.c, and every step is compared: stage, idle flag and the 8 joint targets.
 
@@ -17,8 +17,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
-sys.path.insert(0, os.path.join(REPO, "simulation", "Webots", "controllers", "Programmed_Yaw"))
-sys.path.insert(0, os.path.join(REPO, "simulation", "Webots", "controllers", "Programmed_Gait_V2"))
+sys.path.insert(0, os.path.join(REPO, "simulation", "webots", "controllers", "programmed_yaw"))
+sys.path.insert(0, os.path.join(REPO, "simulation", "webots", "controllers", "programmed_gait_v2"))
 
 from gait_core import GaitGenerator  # noqa: E402
 from motion_core import WalkController, load_walk_params  # noqa: E402

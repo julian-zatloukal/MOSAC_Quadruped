@@ -1,4 +1,4 @@
-/* Host driver for tools/test_gait.py: runs Src/gait.c from a script on stdin.
+/* Host driver for tools/test_gait.py: runs src/gait.c from a script on stdin.
  *   dt <s>        gait time per step (default 0.01)
  *   drive <f>     gait_drive
  *   stop          gait_stop

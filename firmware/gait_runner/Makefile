@@ -1,12 +1,12 @@
-# gait_runner: the Programmed_Yaw walk on the real robot (NUCLEO-F412ZG)
+# gait_runner: the programmed_yaw walk on the real robot (NUCLEO-F412ZG)
 #
 # Normally run through Docker:  ./build.sh [target] [SETTING=value ...]
 #
 #   make                         firmware: build/gait_runner.elf / .hex / .bin
-#   make RUN_MODE=RUN_STAND      any scalar setting of Src/config.h, see OVERRIDES
+#   make RUN_MODE=RUN_STAND      any scalar setting of src/config.h, see OVERRIDES
 #   make test                    C walk against the Python walk (needs python3 + numpy)
 #   make report                  the board's dry run of the walk, on the host
-#   make params                  regenerate Src/gait_params.h from the Webots JSON files
+#   make params                  regenerate src/gait_params.h from the Webots JSON files
 #   make flash                   program the board over ST-LINK (OpenOCD on the host, not in Docker)
 #   make clean
 
@@ -22,9 +22,9 @@ HAL_MODULES := hal hal_cortex hal_rcc hal_rcc_ex hal_gpio hal_pwr hal_pwr_ex \
                hal_flash hal_flash_ex hal_dma hal_dma_ex hal_tim hal_tim_ex hal_uart \
                hal_adc hal_adc_ex
 
-CORE_SOURCES := Src/gait.c Src/pose.c Src/plan.c Src/robot.c      # no hardware access: also built on the host
-APP_SOURCES  := Src/main.c Src/servo.c Src/pots.c Src/console.c Src/hw_stm32.c $(CORE_SOURCES)
-C_SOURCES    := $(APP_SOURCES) Src/system_stm32f4xx.c \
+CORE_SOURCES := src/gait.c src/pose.c src/plan.c src/robot.c      # no hardware access: also built on the host
+APP_SOURCES  := src/main.c src/servo.c src/pots.c src/console.c src/hw_stm32.c $(CORE_SOURCES)
+C_SOURCES    := $(APP_SOURCES) src/system_stm32f4xx.c \
                 $(patsubst %,$(HAL_DIR)/Src/stm32f4xx_%.c,$(HAL_MODULES))
 ASM_SOURCES  := startup_stm32f412zx.s
 LDSCRIPT     := STM32F412XX_FLASH.ld
@@ -38,13 +38,13 @@ PYTHON  ?= python3
 OPENOCD ?= openocd
 OPENOCD_CFG := -f interface/stlink.cfg -f target/stm32f4x.cfg
 
-# Settings given on the command line become -D overrides of Src/config.h.
+# Settings given on the command line become -D overrides of src/config.h.
 OVERRIDES := RUN_MODE SPEED_SCALE STRIDE WALK_CYCLES POWERUP_WIGGLE
 CFG_DEFS  := $(foreach v,$(OVERRIDES),$(if $($(v)),-D$(v)=$($(v))))
 
 MCU     := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
 DEFS    := -DUSE_HAL_DRIVER -DSTM32F412Zx $(CFG_DEFS)
-INCS    := -IInc -ISrc -I$(HAL_DIR)/Inc -I$(DRIVERS)/CMSIS/Device/ST/STM32F4xx/Include -I$(DRIVERS)/CMSIS/Include \
+INCS    := -Iinc -Isrc -I$(HAL_DIR)/Inc -I$(DRIVERS)/CMSIS/Device/ST/STM32F4xx/Include -I$(DRIVERS)/CMSIS/Include \
            -I$(CALIB_DIR)
 WARN    := -Wall -Wextra -Wno-unused-parameter
 CFLAGS  := $(MCU) $(DEFS) $(INCS) -std=gnu11 -O2 -g $(WARN) -fdata-sections -ffunction-sections -MMD -MP
@@ -83,13 +83,13 @@ $(BUILD_DIR):
 
 # ------------------------------------------------------------------ host builds
 
-HOST_CFLAGS := -std=c11 -O2 $(WARN) -ISrc $(CFG_DEFS)
+HOST_CFLAGS := -std=c11 -O2 $(WARN) -Isrc $(CFG_DEFS)
 
-$(BUILD_DIR)/host/gait_host: tools/gait_host.c Src/gait.c Src/gait.h Src/gait_params.h $(BUILD_DIR)/.cfg
+$(BUILD_DIR)/host/gait_host: tools/gait_host.c src/gait.c src/gait.h src/gait_params.h $(BUILD_DIR)/.cfg
 	@mkdir -p $(dir $@)
-	$(HOSTCC) $(HOST_CFLAGS) tools/gait_host.c Src/gait.c -lm -o $@
+	$(HOSTCC) $(HOST_CFLAGS) tools/gait_host.c src/gait.c -lm -o $@
 
-$(BUILD_DIR)/host/plan_host: tools/plan_host.c $(CORE_SOURCES) Src/*.h $(BUILD_DIR)/.cfg
+$(BUILD_DIR)/host/plan_host: tools/plan_host.c $(CORE_SOURCES) src/*.h $(BUILD_DIR)/.cfg
 	@mkdir -p $(dir $@)
 	$(HOSTCC) $(HOST_CFLAGS) tools/plan_host.c $(CORE_SOURCES) -lm -o $@
 

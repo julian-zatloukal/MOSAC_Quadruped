@@ -1,6 +1,6 @@
 # leg_lab
 
-Single-leg test firmware for the NUCLEO-F412ZG of the MOSAC quadruped. It replaces `../servo_test_leg` and keeps that firmware's hardware setup, which was run on the robot. The motion logic is rewritten around what those tests showed. You choose one leg and one program in `Src/config.h`. Only that leg's PWM pins are ever connected.
+Single-leg test firmware for the NUCLEO-F412ZG of the MOSAC quadruped. It replaces `../servo_test_leg` and keeps that firmware's hardware setup, which was run on the robot. The motion logic is rewritten around what those tests showed. You choose one leg and one program in `src/config.h`. Only that leg's PWM pins are ever connected.
 
 | Program | What it does | Moves the leg? |
 |---|---|---|
@@ -20,7 +20,7 @@ Single-leg test firmware for the NUCLEO-F412ZG of the MOSAC quadruped. It replac
 4. **Summary.** Run `python tools/leg_lab_log.py summary fr.log --gait --plot fr.png --json fr.json`. It gives:
    - the limits in command degrees, µs and Webots q;
    - the maps, and the foot positions they allow;
-   - whether the `Programmed_Gait_V2` gait fits inside the measured ranges.
+   - whether the `programmed_gait_v2` gait fits inside the measured ranges.
 
 **The swapped front-left femur** has `POT_UNTRUSTED` in `CFG_POT_MODEL`, so every program except POTCAL refuses to switch it on. Calibrate it first:
 1. Take its horn off the shaft.
@@ -38,7 +38,7 @@ Single-leg test firmware for the NUCLEO-F412ZG of the MOSAC quadruped. It replac
 Run this from this folder, on the machine that has `arm-none-eabi-gcc` and OpenOCD:
 
 ```
-make                                             # settings from Src/config.h
+make                                             # settings from src/config.h
 make PROGRAM=PROGRAM_CHECK TEST_LEG=LEG_BR       # override without editing (rebuilds everything)
 make flash                                       # the board then idles: nothing moves until USER or 's'
 ```

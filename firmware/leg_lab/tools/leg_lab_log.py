@@ -8,7 +8,7 @@
   python leg_lab_log.py summary fr_limits.log [--json fr.json] [--plot fr.png] [--gait]
       Reads the RES,... lines of one or more logs and prints, per servo: the limits in servo degrees, pulse
       widths and (when the calibrator pose was set) the joint angle q of the Webots model; the femur x tibia
-      and femur x body maps; the foot positions they allow; and with --gait, whether the Programmed_Gait_V2
+      and femur x body maps; the foot positions they allow; and with --gait, whether the programmed_gait_v2
       gait (gait_params.json) stays inside the measured ranges of that leg.
 
   python leg_lab_log.py selftest
@@ -24,7 +24,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GAIT_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "simulation", "Webots", "controllers", "Programmed_Gait_V2"))
+GAIT_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "simulation", "webots", "controllers", "programmed_gait_v2"))
 REF_Q = {"body": 0.0, "femur": -42.65021, "tibia": -18.34979}
 LEG_INDEX = {"BL": 0, "FL": 1, "BR": 2, "FR": 3}   # gait_core leg order
 

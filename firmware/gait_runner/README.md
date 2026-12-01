@@ -1,11 +1,11 @@
 # gait_runner: the latest Webots walk on the real robot
 
 Firmware for the NUCLEO-F412ZG that runs the newest programmed gait: the forward walk of
-`simulation/Webots/controllers/Programmed_Yaw`. That walk uses `walk_params.json`, laid over V2's `gait_params.json`,
+`simulation/webots/controllers/programmed_yaw`. That walk uses `walk_params.json`, laid over V2's `gait_params.json`,
 with the stride ramp and stop of `motion_core.WalkController`. Every step goes through checks: the leg
 starts where it is, every target is checked, and the servos are watched while they move.
 
-The walk is a C port of `Programmed_Gait_V2/gait_core.py` and of the walking part of `Programmed_Yaw/motion_core.py`.
+The walk is a C port of `programmed_gait_v2/gait_core.py` and of the walking part of `programmed_yaw/motion_core.py`.
 `make test` runs the C walk and the Python walk side by side and compares every step. They agree to within 5e-5°.
 
 **Left out**, because the robot cannot use them yet:
@@ -20,17 +20,17 @@ Nothing here has run on the robot yet. See [What has been verified](#what-has-be
 ```sh
 cd firmware/gait_runner
 ./build.sh                       # firmware -> build/gait_runner.bin / .hex / .elf   (RUN_MONITOR: no pulses)
-./build.sh RUN_MODE=RUN_STAND    # any scalar setting of Src/config.h: RUN_MODE SPEED_SCALE STRIDE WALK_CYCLES POWERUP_WIGGLE
+./build.sh RUN_MODE=RUN_STAND    # any scalar setting of src/config.h: RUN_MODE SPEED_SCALE STRIDE WALK_CYCLES POWERUP_WIGGLE
 ./build.sh test                  # C walk vs the Python walk, and gait_params.h vs the JSON files
 ./build.sh report                # the board's dry run of the walk, computed on the host
-./build.sh params                # regenerate Src/gait_params.h after changing walk_params.json / gait_params.json
+./build.sh params                # regenerate src/gait_params.h after changing walk_params.json / gait_params.json
 ./build.sh clean
 ```
 
 The first run builds the image `mosac-gait-runner-build:1`, which takes about 2 minutes. The image is Debian bookworm with
 `gcc-arm-none-eabi` 12.2, plus gcc and python3-numpy for the tests. The whole repository is mounted, because:
 - the HAL and the pot tables (`calibration_ADC.h`) come from `firmware/quadruped_control_mcu/`;
-- the walk parameters come from `simulation/Webots/controllers/`.
+- the walk parameters come from `simulation/webots/controllers/`.
 
 **Flashing** is done on the host, not in Docker. Either:
 - copy `build/gait_runner.bin` to the NUCLEO's USB drive (`NODE_F412ZG`), or
@@ -63,7 +63,7 @@ machine (not in git); `make restore` in `servo_test_leg/` puts it back from `fir
 2. **Calibrator pose of all 12 joints.**
    1. Fit the printed calibrators.
    2. Flash the default build (`RUN_MONITOR`) and press `c`.
-   3. Paste the printed `CFG_CAL_POSE` line into `Src/config.h`.
+   3. Paste the printed `CFG_CAL_POSE` line into `src/config.h`.
 
    The defaults are the readings behind the old `quadruped_control_mcu` mid points. FFL is UNSET, because its value was
    the old servo's.
@@ -160,7 +160,7 @@ State letters:
 
 Event lines start with `FAULT:`, `CUT:` or `stand check`. In idle, the stream is `pot <s> BFR <pot deg> (q <q>) ... vdda`.
 
-## Settings worth knowing (Src/config.h)
+## Settings worth knowing (src/config.h)
 
 | Setting | Default | |
 |---|---|---|
@@ -206,15 +206,15 @@ Event lines start with `FAULT:`, `CUT:` or `stand check`. In idle, the stream is
 
 | File | |
 |---|---|
-| `Src/config.h` | Every setting |
-| `Src/gait.c` | The walk: `gait_core` GaitGenerator + servo_angles + WalkController (forward) |
-| `Src/gait_params.h` | Generated from the JSON files (`make params`) |
-| `Src/plan.c` | The walk as the board runs it, and its dry run |
-| `Src/pose.c` | q ↔ servo degrees, windows, IK poses |
-| `Src/servo.c` | 10 ms tick, safety watch, switch-on, moves, freeze, fault hold, cut |
-| `Src/pots.c` | Pot medians, table / line conversion, VDDA |
-| `Src/main.c` | Session: power-up, crouch, stand up, stand check, walk, sit down; idle commands |
-| `Src/hw_stm32.c`, `robot.c` | Hardware layer and pin map (from leg_lab, all 12 servos connected) |
+| `src/config.h` | Every setting |
+| `src/gait.c` | The walk: `gait_core` GaitGenerator + servo_angles + WalkController (forward) |
+| `src/gait_params.h` | Generated from the JSON files (`make params`) |
+| `src/plan.c` | The walk as the board runs it, and its dry run |
+| `src/pose.c` | q ↔ servo degrees, windows, IK poses |
+| `src/servo.c` | 10 ms tick, safety watch, switch-on, moves, freeze, fault hold, cut |
+| `src/pots.c` | Pot medians, table / line conversion, VDDA |
+| `src/main.c` | Session: power-up, crouch, stand up, stand check, walk, sit down; idle commands |
+| `src/hw_stm32.c`, `robot.c` | Hardware layer and pin map (from leg_lab, all 12 servos connected) |
 | `tools/test_gait.py`, `gait_host.c` | `make test` |
 | `tools/plan_host.c` | `make report` |
 | `tools/gen_params.py` | `make params` |
